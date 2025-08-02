@@ -1,50 +1,61 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Login = ({ onLogin }) => {
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+    setError(""); // Clear error on input change
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setError("");
+    const { email, password } = formData;
 
-    if (!formData.email || !formData.password) {
-      setError("Please fill in all fields");
-      return;
+    if (!email || !password) {
+      return setError("Please fill in all fields");
     }
 
     setIsSubmitting(true);
 
     setTimeout(() => {
-      console.log("Login successful");
-      onLogin();
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const existingUser = users.find((u) => u.email === email);
+
+      if (!existingUser) {
+        setError("No account found with this email.");
+      } else if (existingUser.password !== password) {
+        setError("Incorrect password.");
+      } else {
+        console.log("Login successful");
+        onLogin(existingUser); // optionally pass user data
+        navigate("/"); // navigate to homepage or dashboard
+      }
+
       setIsSubmitting(false);
     }, 1000);
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-r from-purple-300 to-blue-300 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full bg-white p-8 rounded-lg shadow-md">
         <h2 className="text-2xl font-bold mb-6 text-center text-blue-600">
           Login
         </h2>
+
         {error && (
           <div className="mb-4 p-2 bg-red-100 text-red-700 rounded">
             {error}
           </div>
         )}
+
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-gray-700 mb-2" htmlFor="email">
@@ -61,6 +72,7 @@ const Login = ({ onLogin }) => {
               required
             />
           </div>
+
           <div className="mb-6">
             <label className="block text-gray-700 mb-2" htmlFor="password">
               Password
@@ -76,6 +88,7 @@ const Login = ({ onLogin }) => {
               required
             />
           </div>
+
           <button
             type="submit"
             disabled={isSubmitting}
@@ -86,6 +99,7 @@ const Login = ({ onLogin }) => {
             {isSubmitting ? "Logging in..." : "Login"}
           </button>
         </form>
+
         <div className="mt-4 text-center">
           <p className="text-gray-600">
             Don't have an account?{" "}

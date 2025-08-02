@@ -25,8 +25,6 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
-  const [showLogin, setShowLogin] = useState(true); // State to toggle between login/register
-
   useEffect(() => {
     localStorage.setItem("blogs", JSON.stringify(blogs));
   }, [blogs]);
@@ -60,42 +58,12 @@ function App() {
     <Router>
       <div className="min-h-screen flex flex-col">
         <Header isLoggedIn={isLoggedIn} setIsLoggedIn={setAuth} />
-        <main className="flex-grow container mx-auto px-4 py-8">
+
+        <main className="flex-grow container mx-auto px-4 py-8 pt-24">
           <Routes>
             <Route
               path="/"
-              element={
-                isLoggedIn ? (
-                  <Home />
-                ) : (
-                  <div className="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
-                    <div className="flex justify-center mb-8">
-                      <button
-                        onClick={() => setShowLogin(true)}
-                        className={`px-4 py-2 mr-2 ${
-                          showLogin ? "bg-blue-600 text-white" : "bg-gray-200"
-                        }`}
-                      >
-                        Login
-                      </button>
-                      <button
-                        onClick={() => setShowLogin(false)}
-                        className={`px-4 py-2 ${
-                          !showLogin ? "bg-blue-600 text-white" : "bg-gray-200"
-                        }`}
-                      >
-                        Register
-                      </button>
-                    </div>
-
-                    {showLogin ? (
-                      <LoginPage setIsLoggedIn={setAuth} />
-                    ) : (
-                      <RegisterPage setIsLoggedIn={setAuth} />
-                    )}
-                  </div>
-                )
-              }
+              element={isLoggedIn ? <Home /> : <Navigate to="/login" replace />}
             />
             <Route
               path="/login"
@@ -130,11 +98,7 @@ function App() {
                 isLoggedIn ? (
                   <BlogCreatePage onCreate={handleCreateBlog} />
                 ) : (
-                  <Navigate
-                    to="/login"
-                    state={{ from: "/blogs/create" }}
-                    replace
-                  />
+                  <Navigate to="/login" replace />
                 )
               }
             />
@@ -144,16 +108,13 @@ function App() {
                 isLoggedIn ? (
                   <BlogEditPage blogs={blogs} onUpdate={handleUpdateBlog} />
                 ) : (
-                  <Navigate
-                    to="/login"
-                    state={{ from: window.location.pathname }}
-                    replace
-                  />
+                  <Navigate to="/login" replace />
                 )
               }
             />
           </Routes>
         </main>
+
         <Footer />
       </div>
     </Router>

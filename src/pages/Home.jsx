@@ -46,7 +46,7 @@ const Home = ({ isLoggedIn }) => {
         {/* Hero Section */}
         <motion.div className="text-center pt-20 mb-20" variants={itemVariants}>
           <h1 className="text-4xl sm:text-5xl md:text-6xl pt-15 font-bold text-gray-800 mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
-            Welcome to Blog
+            Welcome to Omnify Blog
           </h1>
           <motion.p
             className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto"

@@ -38,18 +38,15 @@ const Header = ({ isLoggedIn, setIsLoggedIn }) => {
     >
       <div className="container mx-auto px-4 py-3">
         <div className="flex justify-between items-center">
-          {/* Logo - Only show on desktop when logged in or always on mobile */}
-          {(isLoggedIn || window.innerWidth < 768) && (
-            <Link
-              to={isLoggedIn ? "/" : "/login"}
-              className="flex items-center text-2xl font-bold text-white hover:text-blue-100 transition-colors"
-            >
-              <FaBlog className="mr-2 text-blue-200" />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-white">
-                BlogVerse
-              </span>
-            </Link>
-          )}
+          <Link
+            to={isLoggedIn ? "/" : "/login"}
+            className="flex items-center text-2xl font-bold text-white hover:text-blue-100 transition-colors"
+          >
+            <FaBlog className="mr-2 text-blue-200" />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-white">
+              BlogVerse
+            </span>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
@@ -87,7 +84,7 @@ const Header = ({ isLoggedIn, setIsLoggedIn }) => {
               </>
             ) : (
               <>
-                <Link
+                {/* <Link
                   to="/login"
                   className="flex items-center px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-lg hover:from-blue-600 hover:to-indigo-600 shadow-md transition-all"
                 >
@@ -100,7 +97,7 @@ const Header = ({ isLoggedIn, setIsLoggedIn }) => {
                 >
                   <FaUserPlus className="mr-2" />
                   Register
-                </Link>
+                </Link> */}
               </>
             )}
           </nav>
